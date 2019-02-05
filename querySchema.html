@@ -32,8 +32,9 @@ first set these parameters in library  file
  object of querySchema class like
  $_object=new querySchema();
 </p>
-<table class="table table-striped">
-<thead>
+<div class="table-responsive">
+<table class="table table-striped table-hover table-dark">
+<thead class="thead-dark">
 <th>No</th><th>Action</th><th>Discreption</th>
 </thead>
 <tbody>
@@ -50,7 +51,7 @@ For select Data from table with limit use like this<br/>
 $data=$_object->__select(['name'=>'a','lastname'=>'b'])->__table('users')-> __result()<br/>
 Or display only five row<br/>
 $data=$_object->__select(['name'=>'a','lastname'=>'b'])->__table('users')-> __top (5)->__result();<br/>
-in __select() function pass fieldname with alias  in array format in __table() function pass table name in __top() function pass number of rows. 
+in __select() function pass fieldname with alias  in array format in __table() <br/>function pass table name in __top() function pass number of rows. 
 </p>
 </td>
 
@@ -64,10 +65,12 @@ Where
 </td>
 <td>
 <p>
-For Use where condition in table use __where() function
+For Use where condition in table use <br/>__where() function<br/>
+In this function pass parameter with multidimesion array with <br/>fieldname,fieldvalue,pass operater['equal','lessThen','graterThen','lessThenEqual','graterThenEqual']  
+<br/>
 Like use equal to condition in __where() function 
-
-$_resut=$_object->__select(['name'=>'name','lastname'=>'lastname'])->__table('users')->__where(['id'=>[1,'equal'],'name'=>['manoj','equal']])->__result();
+<br/>
+$_resut=$_object->__select(['name'=>'name','lastname'=>'lastname'])->__table('users')<br/>->__where([['id',1,'equal'],['id',2,'equal']])->__result();
 <br/>
 In where function pass parameter with field name and value each field value pass parameter <br/>
 a.	equal (==) <br/>
@@ -77,12 +80,12 @@ d.	lessThenEqual (<=)<br/>
 e.	graterThenEqual (>=)<br/>
 <br/>
 For grater then
- 
-$_result=$_object->__select(['id'=>'id','name'=>'name','lastname'=>'lastname'])->__table('users')->__where([['id',1,'equal'],['id',2,'equal']]) ->__result();
+ <br/>
+$_result=$_object->__select(['id'=>'id','name'=>'name','lastname'=>'lastname'])->__table('users')<br/>->__where([['id',1,'graterThen']]) ->__result();
 <br/>
 For lessThenEqual
-
-$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')->__where([[‘id’,5,'lessThenEqual']])->__result();;
+<br/>
+$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')<br/>->__where([[‘id’,5,'lessThenEqual']])->__result();;
 </p>
 </td>
 </tr>
@@ -96,8 +99,9 @@ or condition
 <td>
 <p>
 use __or(array $_fieldInfo) function  in this function pass field name with value in array format.<br/> 
+Pass paremeter same like where condition<br/>
 Like<br/> 
-$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')->__where([['id',4,'equal']])->__or([['id',2,'equal'],['name','virendra','equal']])->__result();
+$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')-><br/>__where([['id',4,'equal']])->__or([['id',2,'equal'],['name','virendra','equal']])->__result();
 
 </p>
 </td>
@@ -114,7 +118,7 @@ like
 For use like condition <br/>
 use __like(array $_condition) function In this function pass field name with value in array format. <br/>
 Like<br/>
-$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')->__like([‘name’=>’%m%’])->__result(); 
+$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')-><br/>__like([‘name’=>’%m%’])->__result(); 
 
 </p>
 </td>
@@ -131,7 +135,7 @@ For use or like condition <br/>
 use __orLike(array $_condition) function<br/>
 In this function pass field name with value in array format.<br/>
 Like<br/>
-$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')->__like(['name'=>'%man%'])->__orLike(['name'=>'%vire%'])->__result();
+$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')-><br/>__like(['name'=>'%man%'])->__orLike(['name'=>'%vire%'])->__result();
 
 </td>
 </tr>
@@ -146,8 +150,7 @@ Not Like
 For use Not Like condition <br/>
 use __notLike(array $_condition)<br/>
 In this function pass field name with value in array format.<br/>
-$_object->__select(['name'=>'a','lastname'=>'b'])->__table('users')->
-  __like(['name'=>'%a%'])->__notLike(['name'=>'%mo%'])->__orderBy(['users.id'=>'asc'])->__limit([0,5])->__result();                                                       
+$_object->__select(['name'=>'a','lastname'=>'b'])->__table('users')-><br/>__like(['name'=>'%a%'])->__notLike(['name'=>'%mo%'])->__orderBy(['users.id'=>'asc'])->__limit([0,5])->__result();                                                       
 
 </td>
 </tr>
@@ -159,13 +162,13 @@ $_object->__select(['name'=>'a','lastname'=>'b'])->__table('users')->
 join
 </td>
 <td>
-For use join condition <br/>use   __join(string $_tableName,string $_joinType,array $_condition) in this function pass tablename,jointype like (innerJoin, leftJoin, rightJoin)
+For use join condition <br/>use   __join(string $_tableName,string $_joinType,array $_condition) in this <br/>function pass tablename,jointype like (innerJoin, leftJoin, rightJoin)
  <br/><strong>innerJoin</strong><br/>
-$_result=$_object->__select(['users.name'=>'userName','users.lastname'=>'userLastname','users.id'=>'userId','employees.salary'=>'userSalary'])->__table('users')->__join('employees','innerJoin',['users.id','employees.users_id'])->__result();
+$_result=$_object->__select(['users.name'=>'userName','users.lastname'=>'userLastname',<br/>'users.id'=>'userId','employees.salary'=>'userSalary'])<br/>->__table('users')->__join('employees','innerJoin',['users.id','employees.users_id'])->__result();
 <br/><strong>leftJoin</strong><br/>
-$_result=$_object->__select(['users.name'=>'userName','users.lastname'=>'userLastname','users.id'=>'userId','employees.salary'=>'userSalary'])->__table('users')->__join('employees','leftJoin',['users.id','employees.users_id'])->__result();
+$_result=$_object->__select(['users.name'=>'userName','users.lastname'=>'userLastname',<br/>'users.id'=>'userId','employees.salary'=>'userSalary'])<br/>->__table('users')->__join('employees','leftJoin',['users.id','employees.users_id'])->__result();
 <br/><strong>rightJoin</strong><br/>
-$_result=$_object->__select(['users.name'=>'userName','users.lastname'=>'userLastname','users.id'=>'userId','employees.salary'=>'userSalary'])->__table('users')->__join('employees','rightJoin',['users.id','employees.users_id'])->__result();
+$_result=$_object->__select(['users.name'=>'userName','users.lastname'=>'userLastname',<br/>'users.id'=>'userId','employees.salary'=>'userSalary'])<br/>->__table('users')->__join('employees','rightJoin',['users.id','employees.users_id'])->__result();
 
 </td>
 </tr>
@@ -179,7 +182,7 @@ orderBy
 <td>
 For ascending or descending <br/>use __orderBy(array $_fieldNameWithOrder) <br/>
 Like<br/>
-$_result=$_object->__select(['users.name'=>'userName','users.lastname'=>'userLastname','users.id'=>'userId','employees.salary'=>'userSalary'])->
+$_result=$_object->__select(['users.name'=>'userName','users.lastname'=>'userLastname',<br/>'users.id'=>'userId','employees.salary'=>'userSalary'])->
 __table('users')->__join('employees','leftJoin',['users.id','employees.users_id'])->__orderBy(['users.name'=>'asc'])->__result();
 
 </td>
@@ -192,9 +195,9 @@ __table('users')->__join('employees','leftJoin',['users.id','employees.users_id'
 groupBY
 </td>
 <td>
- For use group by use<br/> __groupBY(array $_fieldName) pass field name in    array format for aggregation (max, min, avg etc)<br/>
-$_result=$_object->__select(['max(employees.salary)'=>'UserMaxSalary','employees.users_id'=>'userId'])->
-__table('users')->__join('employees','innerJoin',['users.id','employees.users_id'])->__groupBY(['employees.users_id'])->__orderBy(['employees.users_id'=>'asc'])->__result();
+ For use group by use<br/> __groupBY(array $_fieldName) pass field name in array format for aggregation (max, min, avg etc)<br/>
+$_result=$_object->__select(['max(employees.salary)'=>'UserMaxSalary','employees.users_id'=>'userId'])-><br/>
+__table('users')->__join('employees','innerJoin',['users.id','employees.users_id'])-><br/>__groupBY(['employees.users_id'])->__orderBy(['employees.users_id'=>'asc'])->__result();
 
 </td>
 </tr>
@@ -213,9 +216,9 @@ c.	graterThen (>)<br/>
 d.	lessThenEqual (<=)<br/>
 e.	graterThenEqual (>=)<br/>
 like<br/>
-$_result=$_object->__select(['max(employees.salary)'=>'UserMaxSalary','employees.users_id'=>'userId'])->
-__table('users')->__join('employees','innerJoin',['users.id','employees.users_id'])->__groupBY(['employees.users_id'])->
-__having([['employees.users_id',1,'graterThen'],['employees.users_id',2,'lessThenEqual']])->__orderBy(['employees.users_id'=>'asc'])->__result();
+$_result=$_object->__select(['max(employees.salary)'=>'UserMaxSalary','employees.users_id'=>'userId'])-><br/>
+__table('users')->__join('employees','innerJoin',['users.id','employees.users_id'])->__groupBY(['employees.users_id'])-><br/>
+__having([['employees.users_id',1,'graterThen'],['employees.users_id',2,'lessThenEqual']])<br/>->__orderBy(['employees.users_id'=>'asc'])->__result();
 
 </td>
 </tr>
@@ -228,7 +231,7 @@ where and or condition
 </td>
 <td>
 For join where and or condition combined use like this<br/>
-$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname'])->__table('users')->__where([['id',1,'equal'],['name','manoj','equal']])
+$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname'])-><br/>__table('users')->__where([['id',1,'equal'],['name','manoj','equal']])
 ->__or([['id',2,'equal'],['name','virendra','equal']])->__result(); 
 
 </td>
@@ -324,7 +327,7 @@ like
 For Like<br/>
 Use __like(array $_condition)<br/> 
 In this function pass condition with field name and value<br/>
-$_object->__select(['id'=>'id','name'=>'name'])->__table("users")->__where([['id',1, ' graterThen']])->__like(['name'=>'%m%','lastname'=>'%r%'])->__result();
+$_object->__select(['id'=>'id','name'=>'name'])->__table("users")->__where([['id',1, ' graterThen']])<br/>->__like(['name'=>'%m%','lastname'=>'%r%'])->__result();
 
 </td>
 </tr>
@@ -339,7 +342,7 @@ orLike
 For orLike case<br>
 Use __orLike(array $_condition)<br> 
  In this function pass condition with field name and value<br>
-$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')->__like(['name'=>'%man%'])->__orLike(['name'=>'%vire%'])->__result();
+$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])-><br/>__table('users')->__like(['name'=>'%man%'])->__orLike(['name'=>'%vire%'])->__result();
 </td>
 
 </tr>
@@ -368,7 +371,7 @@ Concat
 For Concat more than one field use<br/>
 __concat(array $_fieldNameArrayFormat,string $_alias) this function use for concat table field in one field.<br/>
 In this function pass fieldname in array format and alias<br/>
-$_result=$_object->__select(['name'=>'name','lastname'=>'lastname'])->__concat(['name',' ','lastname'],'userFullName')->__table("users")->__result();
+$_result=$_object->__select(['name'=>'name','lastname'=>'lastname'])-><br/>__concat(['name',' ','lastname'],'userFullName')->__table("users")->__result();
 </td>
 </tr>
 <tr>
@@ -409,7 +412,7 @@ search string
 For search one string in other string and get position<br/>
 Use <br/>__charIndex(string $_fieldName,string $_searchChar,string $_alias)<br/>
 In this function pass field name ,search character and alias<br/>
-$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__charIndex("users.name","'Manoj'",'matchchar')->__table('users')->__result(); 
+$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])-><br/>__charIndex("users.name","'Manoj'",'matchchar')->__table('users')->__result(); 
 
 </td>
 
@@ -425,7 +428,7 @@ change data type
 For change data type<br/>
  Use <br/>__convert(string $_dataType,string $_fieldName,string $_alias)<br/>
 In this function pass datatype, fieldname and alias<br/>
-$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__convert('float','users.id','changeIdInFloat')->__table("users")->__result();
+$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])-><br/>__convert('float','users.id','changeIdInFloat')->__table("users")->__result();
 
 </td>
 </tr>
@@ -455,7 +458,7 @@ If and else
 For If and else condition<br/>
 Use __iIIF(string $_conditionStatment,string $_alias)<br/> 
 In this function pass condition and alias<br/> 
-$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__iIIF("users.id=1,'Myself','Other'","UserType")->__table("users")->__result();
+$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])-><br/>__iIIF("users.id=1,'Myself','Other'","UserType")->__table("users")->__result();
 </td>
 </tr>
 <tr>
@@ -497,6 +500,7 @@ $_object->__queryInfo();
 
 </tbody>
 </table>
+</div>
 </div>
 </body>
 </html>
