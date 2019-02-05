@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Query Schema For Ms Sql Server</title>
+<link rel="stylesheet" href="css/bootstrap.min.css"/>
+<script src="js/jquery-3.3.1.min.js">
+</script>
+<script src="js/bootstrap.js">
+</script>
+<style>
+
+</style>
+</head>
+<body>
+<div class="container" >
+<h3 class='text-center'>Library  for Ms Sql Server</h3>
+<br/>
+<p class='text-justify'>
+			 &nbsp;In this library  use methord changing for select,update,delete.
+</p>
+<p class='text-justify'>
+&nbsp;For use this library  in php  
+first set these parameters in library  file 
+        <ul>
+		<li>_serverName</li>
+       <li>_dbName</li>
+       <li>_userName</li>
+ 	   <li>_userPassword</li>
+	   </ul>
+ after that include this library  include(path.'querySchema.php') and call 
+ object of querySchema class like
+ $_object=new querySchema();
+</p>
+<table class="table table-striped">
+<thead>
+<th>No</th><th>Action</th><th>Discreption</th>
+</thead>
+<tbody>
+<tr>
+<td>
+1
+</td>
+<td>
+select 
+</td>
+<td>
+<p>
+For select Data from table with limit use like this<br/>
+$data=$_object->__select(['name'=>'a','lastname'=>'b'])->__table('users')-> __result()<br/>
+Or display only five row<br/>
+$data=$_object->__select(['name'=>'a','lastname'=>'b'])->__table('users')-> __top (5)->__result();<br/>
+in __select() function pass fieldname with alias  in array format in __table() function pass table name in __top() function pass number of rows. 
+</p>
+</td>
+
+</tr>
+<tr>
+<td>
+2
+</td>
+<td>
+Where
+</td>
+<td>
+<p>
+For Use where condition in table use __where() function
+Like use equal to condition in __where() function 
+
+$_resut=$_object->__select(['name'=>'name','lastname'=>'lastname'])->__table('users')->__where(['id'=>[1,'equal'],'name'=>['manoj','equal']])->__result();
+<br/>
+In where function pass parameter with field name and value each field value pass parameter <br/>
+a.	equal (==) <br/>
+b.	lessThen (<)<br/>
+c.	graterThen (>)<br/>
+d.	lessThenEqual (<=)<br/>
+e.	graterThenEqual (>=)<br/>
+<br/>
+For grater then
+ 
+$_result=$_object->__select(['id'=>'id','name'=>'name','lastname'=>'lastname'])->__table('users')->__where([['id',1,'equal'],['id',2,'equal']]) ->__result();
+<br/>
+For lessThenEqual
+
+$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')->__where([[‘id’,5,'lessThenEqual']])->__result();;
+</p>
+</td>
+</tr>
+<tr>
+<td>
+3
+</td>
+<td>
+or condition 
+</td>
+<td>
+<p>
+use __or(array $_fieldInfo) function  in this function pass field name with value in array format.<br/> 
+Like<br/> 
+$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')->__where([['id',4,'equal']])->__or([['id',2,'equal'],['name','virendra','equal']])->__result();
+
+</p>
+</td>
+</tr>
+<tr>
+<td>
+4
+</td>
+<td>
+like
+</td>
+<td>
+<p>
+For use like condition <br/>
+use __like(array $_condition) function In this function pass field name with value in array format. <br/>
+Like<br/>
+$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')->__like([‘name’=>’%m%’])->__result(); 
+
+</p>
+</td>
+</tr>
+<tr>
+<td>
+5
+</td>
+<td>
+or like 
+</td>
+<td>
+For use or like condition <br/>
+use __orLike(array $_condition) function<br/>
+In this function pass field name with value in array format.<br/>
+Like<br/>
+$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')->__like(['name'=>'%man%'])->__orLike(['name'=>'%vire%'])->__result();
+
+</td>
+</tr>
+<tr>
+<td>
+6
+</td>
+<td>
+Not Like 
+</td>
+<td>
+For use Not Like condition <br/>
+use __notLike(array $_condition)<br/>
+In this function pass field name with value in array format.<br/>
+$_object->__select(['name'=>'a','lastname'=>'b'])->__table('users')->
+  __like(['name'=>'%a%'])->__notLike(['name'=>'%mo%'])->__orderBy(['users.id'=>'asc'])->__limit([0,5])->__result();                                                       
+
+</td>
+</tr>
+<tr>
+<td>
+7
+</td>
+<td>
+join
+</td>
+<td>
+For use join condition <br/>use   __join(string $_tableName,string $_joinType,array $_condition) in this function pass tablename,jointype like (innerJoin, leftJoin, rightJoin)
+ <br/><strong>innerJoin</strong><br/>
+$_result=$_object->__select(['users.name'=>'userName','users.lastname'=>'userLastname','users.id'=>'userId','employees.salary'=>'userSalary'])->__table('users')->__join('employees','innerJoin',['users.id','employees.users_id'])->__result();
+<br/><strong>leftJoin</strong><br/>
+$_result=$_object->__select(['users.name'=>'userName','users.lastname'=>'userLastname','users.id'=>'userId','employees.salary'=>'userSalary'])->__table('users')->__join('employees','leftJoin',['users.id','employees.users_id'])->__result();
+<br/><strong>rightJoin</strong><br/>
+$_result=$_object->__select(['users.name'=>'userName','users.lastname'=>'userLastname','users.id'=>'userId','employees.salary'=>'userSalary'])->__table('users')->__join('employees','rightJoin',['users.id','employees.users_id'])->__result();
+
+</td>
+</tr>
+<tr>
+<td>
+8
+</td>
+<td>
+orderBy
+</td>
+<td>
+For ascending or descending <br/>use __orderBy(array $_fieldNameWithOrder) <br/>
+Like<br/>
+$_result=$_object->__select(['users.name'=>'userName','users.lastname'=>'userLastname','users.id'=>'userId','employees.salary'=>'userSalary'])->
+__table('users')->__join('employees','leftJoin',['users.id','employees.users_id'])->__orderBy(['users.name'=>'asc'])->__result();
+
+</td>
+</tr>
+<tr>
+<td>
+9
+</td>
+<td>
+groupBY
+</td>
+<td>
+ For use group by use<br/> __groupBY(array $_fieldName) pass field name in    array format for aggregation (max, min, avg etc)<br/>
+$_result=$_object->__select(['max(employees.salary)'=>'UserMaxSalary','employees.users_id'=>'userId'])->
+__table('users')->__join('employees','innerJoin',['users.id','employees.users_id'])->__groupBY(['employees.users_id'])->__orderBy(['employees.users_id'=>'asc'])->__result();
+
+</td>
+</tr>
+<tr>
+<td>
+10
+</td>
+<td>
+having
+</td>
+<td>
+For condition in group by use<br/> __having(array $_fieldInfo) in this function pass parameter with fieldName with value with condition<br/>
+a.  equal (==) <br/>
+b.	lessThen (<)<br/>
+c.	graterThen (>)<br/>
+d.	lessThenEqual (<=)<br/>
+e.	graterThenEqual (>=)<br/>
+like<br/>
+$_result=$_object->__select(['max(employees.salary)'=>'UserMaxSalary','employees.users_id'=>'userId'])->
+__table('users')->__join('employees','innerJoin',['users.id','employees.users_id'])->__groupBY(['employees.users_id'])->
+__having([['employees.users_id',1,'graterThen'],['employees.users_id',2,'lessThenEqual']])->__orderBy(['employees.users_id'=>'asc'])->__result();
+
+</td>
+</tr>
+<tr>
+<td>
+11
+</td>
+<td>
+where and or condition
+</td>
+<td>
+For join where and or condition combined use like this<br/>
+$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname'])->__table('users')->__where([['id',1,'equal'],['name','manoj','equal']])
+->__or([['id',2,'equal'],['name','virendra','equal']])->__result(); 
+
+</td>
+</tr>
+<tr>
+<td>
+12
+</td>
+<td>
+aggregation function 
+</td>
+<td>
+For use aggregation function use like this<br>
+            __max(string $_fieldName,string $_alias)<br/>
+           In max function pass fieldname and alias<br/>
+             $_object->__max('id','nextid')->__table("users")->__groupBY(['id'])->__result();
+<br/>
+            __min(string $_fieldName,string $_alias)<br/>
+            In min function pass fieldname and alias<br/>
+ $_result=$_object->__min('employees.salary','MinSalary')
+->__table('users')->__join('employees','innerJoin',['users.id','employees.users_id'])->__groupBY(['employees.salary'])->__result();
+
+</td>
+</tr>
+<tr>
+<td>
+13
+</td>
+<td>
+limit
+</td>
+<td>
+For Limit<br/>
+Must note that for limit in Ms sql server use offset in 2012.<br/>
+OFFSET must be used with an ORDER BY clause<br/>
+So first use __orderBy(array $_fieldNameWithOrder) function<br/>
+$data=$_object->__select(['name'=>'a','lastname'=>'b'])->__table('users')->__orderBy(['users.id'=>'asc'])->__limit([0,5])->__result();
+
+</td>
+</tr>
+<tr>
+<td>
+14
+</td>
+<td>
+insert
+</td>
+<td>
+For Insert<br/> 
+use __insert(string $_tableName, array $_fieldNameWithValue) function<br/> 
+In this function pass table name and insert value with field name.<br/>
+$_object->__insert("users",['name'=>'Rajeev','lastname'=>'Mehta']);
+
+</td>
+</tr>
+<tr>
+<td>
+15
+</td>
+<td>
+update
+</td>
+<td>
+For Update<br/>
+Use __update(string $_tableName,array $_fieldNameWithValue)<br/>  
+In this function pass table name and update value with field name.<br/>
+$_object->__update("users",['name'=>'Mohit','lastname'=>'Rawat'])->__where([['id',3,'equal'],['name','Mohit','equal']])->__execute();
+
+</td>
+</tr>
+<tr>
+<td>
+16
+</td>
+<td>
+Delete
+</td>
+<td>
+delete<br/>
+Use __delete($_tableName)<br/> 
+In this function pass table name<br/>
+$_object->__delete("users")->__where([['id',14,'graterThenEqual']])->__execute();
+</td>
+</tr>
+<tr>
+<td>
+17
+</td>
+<td>
+like
+</td>
+<td>
+For Like<br/>
+Use __like(array $_condition)<br/> 
+In this function pass condition with field name and value<br/>
+$_object->__select(['id'=>'id','name'=>'name'])->__table("users")->__where([['id',1, ' graterThen']])->__like(['name'=>'%m%','lastname'=>'%r%'])->__result();
+
+</td>
+</tr>
+<tr>
+<td>
+18
+</td>
+<td>
+orLike
+</td>
+<td>
+For orLike case<br>
+Use __orLike(array $_condition)<br> 
+ In this function pass condition with field name and value<br>
+$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')->__like(['name'=>'%man%'])->__orLike(['name'=>'%vire%'])->__result();
+</td>
+
+</tr>
+<tr>
+<td>
+19
+</td>
+<td>
+field value length 
+</td>
+<td>
+For Get field value length <br/>	
+Use __len(string $_fieldName,string $_alias)<br/>
+this function use for count string length in this function pass field name and alias<br/>
+$_result=$_object->__len('name','numberOfChar')->__table("users")->__result();
+</td>
+</tr>
+<tr>
+<td>
+20
+</td>
+<td>
+Concat 
+</td>
+<td>
+For Concat more than one field use<br/>
+__concat(array $_fieldNameArrayFormat,string $_alias) this function use for concat table field in one field.<br/>
+In this function pass fieldname in array format and alias<br/>
+$_result=$_object->__select(['name'=>'name','lastname'=>'lastname'])->__concat(['name',' ','lastname'],'userFullName')->__table("users")->__result();
+</td>
+</tr>
+<tr>
+<td>
+21
+</td>
+<td>
+count string length 
+</td>
+<td>
+For count string length <br/>
+Use __len(string $_fieldName,string $_alias)<br/> 
+In this function pass field name and alias<br/>
+$_result=$_object->__len('name','numberOfChar')->__table("users")->__result();
+
+</td>
+</tr>
+<tr>
+<td>
+22
+</td>
+<td>
+current date 
+</td>
+<td>
+For find current date use<br/>
+$_result=$_object->__getDate('currentDate')->__result();
+</td>
+</tr>
+<tr>
+<td>
+23
+</td>
+<td>
+search string 
+</td>
+<td>
+For search one string in other string and get position<br/>
+Use <br/>__charIndex(string $_fieldName,string $_searchChar,string $_alias)<br/>
+In this function pass field name ,search character and alias<br/>
+$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__charIndex("users.name","'Manoj'",'matchchar')->__table('users')->__result(); 
+
+</td>
+
+</tr>
+<tr>
+<td>
+24
+</td>
+<td>
+change data type
+</td>
+<td>
+For change data type<br/>
+ Use <br/>__convert(string $_dataType,string $_fieldName,string $_alias)<br/>
+In this function pass datatype, fieldname and alias<br/>
+$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__convert('float','users.id','changeIdInFloat')->__table("users")->__result();
+
+</td>
+</tr>
+<tr>
+<td>
+  25
+</td>
+<td>
+  Date Add
+</td>
+<td>
+For get next or previous date use this function<br/>
+__DateAdd(string $_interval,int $_number,string $_date,string $_alias)<br>
+In this function pass interval (month,year,day),number,date and alias<br/>
+$_arr=$_object->__getDate('currentDate')->__DateAdd('month',1,"'2019/02/05'",'nextDate')->__result();
+
+</td>
+</tr>
+<tr>
+<td>
+26
+</td>
+<td>
+If and else 
+</td>
+<td>
+For If and else condition<br/>
+Use __iIIF(string $_conditionStatment,string $_alias)<br/> 
+In this function pass condition and alias<br/> 
+$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__iIIF("users.id=1,'Myself','Other'","UserType")->__table("users")->__result();
+</td>
+</tr>
+<tr>
+<td>
+27
+</td>
+<td>
+custom query
+</td>
+<td>
+Use<br/>
+__customQuery($_query,$_parameters=[])<br/>
+In this function pass custom query and parameters here parameters is optional.<br/>
+For select query use __getResult() function at the end.<br/>
+$_object->__customQuery("select name, lastname from users")->__getResult();<br/>
+Or 	<br/>
+$_object->__customQuery("Select name as name,lastname as lastname,id as id,IIF(users.id=1,'Myself','Other') As UserType from users")->__getResult();
+<br/>Or<br/>
+For update or delete query use __execute() function at the end.<br/>
+$_object->__customQuery("update users set name=?,lastname=? where id=?",['Parmod','kharel',8])->__execute();<br/>
+
+</td>
+</tr>
+<tr>
+<td>
+28
+</td>
+<td>
+query information 
+</td>
+<td>
+For get query information <br/>
+use <br/>
+__queryInfo() function<br/>
+This function return executes  query information.<br/>
+$_object->__queryInfo();
+</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+</body>
+</html>

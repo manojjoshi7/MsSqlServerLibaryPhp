@@ -1,0 +1,135 @@
+/*
+$_object=new querySchema();
+  $_data= $_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__charIndex("users.name","'MANOJ'",'matchchar')->__table('users')->__result();
+   //$_data=$_object->__select(['name'=>'name','lastname'=>'lastname'])->__concat(['name',' ','lastname'],'userFullName')->__table("users")->__result();
+   /*$_data= $_object->__select(['name'=>'a','lastname'=>'b'])->__table('users')->
+  __like(['name'=>'%a%'])->__notLike(['name'=>'%mo%'])->__orderBy(['users.id'=>'asc'])->__limit([0,5])->__result();
+  */
+  //$data=$_object->__select(['name'=>'a','lastname'=>'b'])->__table('users')->__orderBy(['users.id'=>'asc'])->__limit([0,5])->__result();
+  echo '<pre>';
+  print_r($_data);
+  echo '</pre>';
+//$data=$_object->__select(['name'=>'a','lastname'=>'b'])->__table('users')-> __top(1)->__result();
+//print_r($data);
+
+$_data= $_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__charIndex("users.name","'MANOJ'",'matchchar')->__table('users')->__result();
+$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__iIIF("users.id=1,'Myself','Other'","UserType")->__table("users")->__result();
+$_object->__queryInfo();*/
+//$_arr=$_object->__customQuery("Select name as name,lastname as lastname,id as id,IIF(users.id=1,'Myself','Other') As UserType from users")->__getResult();
+//$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__iIIF("users.id=1,'Myself','Other'","UserType")->__table("users")->__result();
+//$_arr=$_object->__getDate('currentDate')->__DateAdd('month',1,"'2019/02/05'",'nextDate')->__result();
+//$_object->__queryInfo();
+//$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__convert('float','users.id','changeIdInFloat')->__table("users")->__result();
+//print_r($_arr);
+/*
+$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__charIndex("users.name","'M'",'matchchar')->__table('users')->__result();
+print_r($_arr);
+*/
+//$_arr=$_object->__concat(['name',' ','lastname'],'userFullName')->__table("users")->__result();
+//print_r($_arr);
+//$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')->__like(['name'=>'%man%'])->__orLike(['name'=>'%vire%'])->__result();
+//print_r($_result);
+//$_object->__delete("users")->__where([['id',14,'graterThenEqual']])->__execute();
+//$_arr=$_object->__select(['id'=>'id','name'=>'name','lastname'=>'lastname'])->__table("users")->__where([['id',1, ' graterThen']])->__like(['name'=>'%m%','lastname'=>'%r%'])->__result();
+//print_r($_arr);
+//$_object->__update("users",['name'=>'Mohit','lastname'=>'Rawat'])->__where([['id',3,'equal'],['name','Mohit','equal']])->__execute();
+/*$_arr=$_object->__select(['name'=>'name','lastname'=>'lastname'])->__table('users')->__where([['id',1,'equal'],['name','manoj','equal']])
+->__or([['id',2,'equal'],['name','virendra','equal']])->__result();
+print_r($_arr);
+*/
+/*$_result=$_object->__select(['users.name'=>'userName','users.lastname'=>'userLastname','users.id'=>'userId','employees.salary'=>'userSalary'])
+->__table('users')->__join('employees','innerJoin',['users.id','employees.users_id'])->__groupBY(['employees.salary'])->__result();
+*/
+/*
+$_result=$_object->__min('employees.salary','MinSalary')
+->__table('users')->__join('employees','innerJoin',['users.id','employees.users_id'])->__groupBY(['employees.salary'])->__result();
+$_object->__queryInfo();
+print_r($_result);
+*/
+//$_object->__insert("users",['name'=>'Rajeev','lastname'=>'Mehta']);
+//$_object->__insert("users",['name'=>'Marish','lastname'=>'Kotnala']);
+//$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')->__where([['id',4,'equal']])->__or([['id',2,'equal'],['name','virendra','equal']])->__result();
+//$_result=$_object->__select(['max(employees.salary)'=>'UserMaxSalary','employees.users_id'=>'userId'])->
+//__table('users')->__join('employees','innerJoin',['users.id','employees.users_id'])->__groupBY(['employees.users_id'])->
+//__having([['employees.users_id',1,'graterThen'],['employees.users_id',2,'lessThenEqual']])->__orderBy(['employees.users_id'=>'asc'])->__result();
+//$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')->__like(['name'=>'%man%'])->__orLike(['name'=>'%vire%'])->__result();
+//$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')->__where(['id'=>[5,'lessThenEqual']])->__result();
+
+
+//$_result=$_object->__select(['name'=>'name','lastname'=>'lastname','id'=>'id'])->__table('users')->__like(['name'=>'%man%'])->__result(); 
+/*
+echo '<pre>';
+print_r($_result);
+echo '</pre>';
+$_object->__queryInfo();
+*/
+/*
+$_resut=$_object->__select(['id'=>'id','name'=>'name','lastname'=>'lastname'])->__table('users')->__where(['id'=>[1,'graterThen']])->__limit([0,5])->__result();
+*/
+//echo '<pre>';
+
+//echo '</pre>';
+//$_resut=$_object->__select(['name'=>'name','lastname'=>'lastname'])->__table('users')->__where(['id'=>[1,'equal'],'name'=>['manoj','equal']])->__limit([0,1])->__result();
+//print_r($_resut);
+//die;
+//****
+//****
+/*
+$data=$_object->__select(['name'=>'name','lastname'=>'lastname'])->__table('users')->__limit([0,5])->__result();
+echo '<pre>';
+print_r($data);
+echo '</pre>'
+*/
+
+
+//$_object->__customQuery("select name, lastname from users");
+//$_result=$_object->__getResult();
+/*
+echo '<pre>';
+     print_r($_result);
+echo '</pre>';
+*/
+// $_object->__customQuery("select name, lastname from users where id=?",[1]);
+
+// $_result=$_object->__getResult();
+
+//$_object->__customQuery("update users set name=?,lastname=? where id=?",['Parmod','kharel',8]);
+
+//$_result=$_object->__select(['name'=>'name','lastname'=>'name'])->__table('users')->__limit([0,10])->__result();
+//print_R($_result);
+//echo '<br/>';
+//$_object->__queryInfo();
+//$_object->__update("users",['name'=>'Mohit','lastname'=>'Rawat'])->__where(['id'=>['3','equal'],'name'=>['Mohit123','equal']])->__execute();	
+//$_object->__select(['id'=>'id','name'=>'name'])->__table("users")->__where(['id'=>[1,'equal']])->__or(['id'=>[2,'equal']])->__limit([0,5])->__result();
+//$_object->__select(['salary'=>'salary'])->__table("employees")->__groupBY(['salary'])->__having(['max([salary])'=>[10000.000,'gratherThen']])->__limit([0,1])->__result();
+//$_object->__select(['id'=>'id','name'=>'name'])->__table("users")->__where(['id'=>1,'name'=>'manoj'])->__limit([0,5])->__result();
+//$_object->__select(['id'=>'id','name'=>'name'])->__table("users")->__result();
+//$_object->__select(['id'=>'id','name'=>'name'])->__table("users")->__groupBY(['id','name'])->__result();
+//$_object->__select(['id'=>'id','name'=>'name'])->__table("users")->__orderBY(['id'=>'DESC','name'=>'ASC'])->__limit([0,2])->__result();
+
+//$_object->__select(['id'=>'id'])->__max('id','nextid')->__table("users")->__groupBY(['id'])->__result();
+//$_object->__max('id','nextid')->__table("users")->__groupBY(['id'])->__result()
+//$_object->__select(['id'=>'id','name'=>'name'])->__table("users")->__orderBY(['id'=>'DESC','name'=>'ASC'])->__limit([0,2])->__result();
+//$_object->__len('name','numberOfChar')->__table("users")->__result();
+//$_object->__concat(['name','lastname'],'userNameWithId')->__table("users")->__result();
+//$_object->__getDate('currentDate')->__result();
+//$_object->__charIndex("'manoj'","'M'",'matchchar')->__result();
+//$_object->__getDate('currentDate')->__charIndex("'manoj'","'M'",'matchchar')->__result();
+//$_object->__convert('float','id')->__table("users")->__result();
+//$_object->__convert('money','23','newType')->__result();
+//$_object->__iIIF("id>4,'True','False'","gk")->__table("users")->__result();
+   //$_object->__getDate('currentDate')->__DateAdd('month',1,'currentDate','nextDate')->__result();
+//$_object->__getDate('currentDate')->__DateAdd('month',1,"'2019/01/31'",'nextDate')->__result
+//$_object->__insert("users",['name'=>'Marish','lastname'=>'Kotnala']);
+  //$_object->__update("users",['name'=>'Mohit123','lastname'=>'Rawat test'])->__where(['id'=>'3','name'=>'Mohit'])->__execute();
+//$_object->__delete("users")->__where(['id'=>10])->__execute();
+//$_object->__select(['id'=>'id','name'=>'name'])->__table("users")->__where(['id'=>1,'name'=>'manoj'])->__or(['id'=>2])->__limit([0,5])->__result();
+
+  //$_object->__select(['users.id'=>'id','users.name'=>'name','employees.salary'=>'salary'])->__table("users")->__join("employees","innerjoin",["users.id","employees.users_id"])->__result();
+  
+  //$_object->__select(['id'=>'id','name'=>'name'])->__table("users")->__where(['id'=>1])->__like(['name'=>'%manoj%','lastname'=>'%r%'])->__result();
+  //$_object->__select(['id'=>'id','name'=>'name'])->__table("users")->__like(['name'=>'%manoj%'])->__result();
+  
+  //$_object->__select(['id'=>'id','name'=>'name'])->__table("users")->__where(['id'=>1])->__like(['name'=>'%manoj%'])->__like(['lastname'=>'%j%'])->__result();
+  //$_object->__select(['id'=>'id','name'=>'name'])->__table("users")->__like(['name'=>'%manoj%'])->__orLike(['lastname'=>'%S%'])->__result();
+  //$_object->__select(['id'=>'id','name'=>'name'])->__table("users")->__in('id', [1,2,3])->__result();;
